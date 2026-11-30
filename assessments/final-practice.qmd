@@ -7,6 +7,10 @@ description: "Ungraded individual rehearsal with a separate worked key."
 
 [Download the practice booklet (PDF)](handouts/math346-final-practice-student.pdf).
 
+**Updated 30 November:** the instructions and questions have been rewritten
+in plainer language. The tasks, numbers, marks and expected answers are unchanged.
+If you downloaded the earlier booklet, use this revised version.
+
 This is **practice, not the final examination**. It uses different tasks and
 representations from the live paper and is not a prediction of its questions.
 The revised booklet matches the planned final format: **eight

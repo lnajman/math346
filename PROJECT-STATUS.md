@@ -1,6 +1,6 @@
 # MATH 346 Redesign Status
 
-Last updated: 2026-11-25
+Last updated: 2026-11-30
 
 This is the durable handoff record for the course redesign. Read this file before
 starting new work. A clean Git tree describes repository state; it does not
@@ -16,6 +16,12 @@ describe pedagogical progress.
    been approved.
 
 ## Current Phase
+
+Publication of the plain-language student practice paper is authorized on
+30 November. The public practice page identifies the revised download; the
+tasks, numbers, marks and expected answers are unchanged. The real final,
+all corrected/worked versions, builders and detailed reviews remain private.
+No practice-key release or Blackboard announcement is included.
 
 Publication of the separate online revision deck is authorized on 25 November.
 The answer-free 17-slide workshop for 30 November / 1 December is linked from

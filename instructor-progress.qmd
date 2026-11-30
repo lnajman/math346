@@ -11,7 +11,7 @@ approved paper format: six MCQs and three short written responses in 15
 minutes. Private section forms and separate practice are prepared;
 cumulative-final preparation follows. Course policies are unchanged.**
 
-Last updated: **22 November 2026**
+Last updated: **30 November 2026**
 :::
 
 This page tracks the redesign at the level of decisions and teaching materials.
@@ -19,6 +19,11 @@ It complements the [instructor preview](instructor-preview.qmd), which explains
 the motivation and the kind of feedback being requested.
 
 ## Status at a Glance
+
+The [student practice paper](assessments/final-practice.qmd) has a
+plain-language revision dated 30 November; publication is authorized.
+Tasks, numbers, marks and expected answers are unchanged. The final and all
+corrected/worked versions remain private. No solution release is included.
 
 The separate [online revision slides](slides/week-15-online-revision.qmd)
 are ready for the 30 November / 1 December classes; publication is authorized.
