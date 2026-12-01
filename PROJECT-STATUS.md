@@ -17,6 +17,12 @@ describe pedagogical progress.
 
 ## Current Phase
 
+The final preparation guide clarifies that the 7/8 December session
+consolidates existing learning to help students prepare, with no new
+concepts. Cumulative Weeks 1–15 coverage and exam rules are unchanged.
+Publication is authorized on 1 December; private assessments and keys
+are excluded.
+
 On 1 December, Practice Q4(c) receives a simpler question: "How would you
 find out which calibration value to use?" Marks and expected answers are
 unchanged. Only the student paper is released; the corrected version stays private.

@@ -27,6 +27,23 @@ You are not expected to write long essays or a complete program from a blank
 page. An answer might be a few values, a corrected expression, a calculation,
 or a short explanation. Read the action requested in each part.
 
+::: {.callout-note}
+## Our last session: help with final preparation
+
+The final covers **Weeks 1–15**, including the material reviewed in our last
+on-campus session: **7 December for the Monday/Wednesday section** and
+**8 December for the Tuesday/Thursday section**.
+
+**This session is designed to help you prepare for the final, not to add new
+material. It introduces no new concepts.** We will bring together what you
+have already learned and practise applying it: reading and checking code,
+interpreting results, and writing clear explanations supported by evidence.
+
+The aim is to resolve difficulties and help you approach the final with greater
+understanding and confidence. Bring your practice-paper attempt and any
+questions you would like us to discuss.
+:::
+
 ## Start here
 
 1. Attempt the [separate practice paper](final-practice.qmd) individually, on
