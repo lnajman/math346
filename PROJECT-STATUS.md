@@ -1,6 +1,6 @@
 # MATH 346 Redesign Status
 
-Last updated: 2026-11-30
+Last updated: 2026-12-01
 
 This is the durable handoff record for the course redesign. Read this file before
 starting new work. A clean Git tree describes repository state; it does not
@@ -16,6 +16,10 @@ describe pedagogical progress.
    been approved.
 
 ## Current Phase
+
+On 1 December, Practice Q4(c) receives a simpler question: "How would you
+find out which calibration value to use?" Marks and expected answers are
+unchanged. Only the student paper is released; the corrected version stays private.
 
 Publication of the plain-language student practice paper is authorized on
 30 November. The public practice page identifies the revised download; the

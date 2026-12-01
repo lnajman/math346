@@ -11,7 +11,7 @@ approved paper format: six MCQs and three short written responses in 15
 minutes. Private section forms and separate practice are prepared;
 cumulative-final preparation follows. Course policies are unchanged.**
 
-Last updated: **30 November 2026**
+Last updated: **1 December 2026**
 :::
 
 This page tracks the redesign at the level of decisions and teaching materials.
@@ -19,6 +19,10 @@ It complements the [instructor preview](instructor-preview.qmd), which explains
 the motivation and the kind of feedback being requested.
 
 ## Status at a Glance
+
+The student practice paper receives a wording clarification in Q4(c) on
+1 December. Marks and expected answers are unchanged. Only the student paper
+is released; the corrected version stays private.
 
 The [student practice paper](assessments/final-practice.qmd) has a
 plain-language revision dated 30 November; publication is authorized.
