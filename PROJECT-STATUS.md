@@ -1,6 +1,6 @@
 # MATH 346 Redesign Status
 
-Last updated: 2026-12-01
+Last updated: 2026-12-06
 
 This is the durable handoff record for the course redesign. Read this file before
 starting new work. A clean Git tree describes repository state; it does not
@@ -16,6 +16,12 @@ describe pedagogical progress.
    been approved.
 
 ## Current Phase
+
+On 6 December, the final preparation guide clarifies that students need
+not memorize Week 15 scripts, reproduce complete workflows or complete
+every exercise. The focus is applying familiar skills; exam scope and
+rules remain unchanged. Publication is authorized; private assessment
+papers and keys are excluded.
 
 The final preparation guide clarifies that the 7/8 December session
 consolidates existing learning to help students prepare, with no new

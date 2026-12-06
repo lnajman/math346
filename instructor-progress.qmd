@@ -11,7 +11,7 @@ approved paper format: six MCQs and three short written responses in 15
 minutes. Private section forms and separate practice are prepared;
 cumulative-final preparation follows. Course policies are unchanged.**
 
-Last updated: **1 December 2026**
+Last updated: **6 December 2026**
 :::
 
 This page tracks the redesign at the level of decisions and teaching materials.
@@ -19,6 +19,12 @@ It complements the [instructor preview](instructor-preview.qmd), which explains
 the motivation and the kind of feedback being requested.
 
 ## Status at a Glance
+
+On 6 December, the final preparation guide clarifies that students need
+not memorize Week 15 scripts, reproduce complete workflows or complete
+every exercise. The focus is applying familiar skills; exam scope and
+rules remain unchanged. Publication is authorized; private assessment
+papers and keys are excluded.
 
 The final preparation guide clarifies that the 7/8 December session
 consolidates existing learning to help students prepare, with no new
