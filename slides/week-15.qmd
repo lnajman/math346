@@ -1,5 +1,6 @@
 ---
-title: "Week 15: Communication, Evidence Reconciliation, and Synthesis"
+title: "Week 15: Final Consolidation"
+subtitle: "7–8 December 2026 · One 75-minute session"
 format:
   revealjs:
     theme: simple
@@ -13,14 +14,7 @@ execute:
 
 What makes a computational result worth believing and worth reading?
 
-## This Week Is Not A New Method
-
-- Consolidation to help you prepare for the final
-- No new concepts
-- No new project dataset
-- No Quarto requirement
-
-We will practise applying skills you have already learned.
+**Consolidation to help you prepare for the final. No new concepts.**
 
 ## Week 15 Preparation
 
@@ -30,8 +24,36 @@ You do **not** need to:
 - reproduce the complete workflows;
 - complete every exercise.
 
-These resources provide examples and practice.
-Focus on understanding and applying familiar skills.
+Use the examples to practise applying familiar skills.
+Bring your practice-paper attempt and questions.
+
+## Our 75-Minute Session {.smaller}
+
+| Minutes | Activity |
+|---|---|
+| 00–08 | Retrieve and explain |
+| 08–18 | Trace the evidence |
+| 18–30 | Read a figure and write a caption |
+| 30–42 | Investigate disagreement between files |
+| 42–52 | Check the claims |
+| 52–60 | Rehearse a clean run |
+| 60–70 | Your questions and final preparation |
+| 70–75 | One individual Blackboard exit |
+
+## A Repeatable Answer
+
+Work individually before we discuss:
+
+1. What does restarting R help us check?
+2. What else is needed before trusting a result?
+
+Then predict the mean and the vector length:
+
+```r
+x <- c(2, NA, 10)
+mean(x, na.rm = TRUE)
+length(x)
+```
 
 ## The Submission Is A System
 
@@ -44,7 +66,8 @@ R source
         PDF claims
 ```
 
-All arrows must be checkable.
+Which file would you inspect for exact values, individual predictions,
+computational steps, or interpretation?
 
 ## Five Artifacts
 
@@ -56,56 +79,16 @@ All arrows must be checkable.
 | Figure | Make evidence visible |
 | PDF | Explain reasoning and limits |
 
-## Correct Separately Is Not Enough
-
-A readable PDF and runnable script can still disagree.
-
-A plausible CSV can still omit a row.
-
-A clear figure can still support an overstrong caption.
-
-## Freeze Before Polishing
-
-- Question and observation unit
-- Training and validation rows
-- Formula and units
-- Baseline and metrics
-- Sensitivity rule
-- Required artifacts
+Check the computation before treating its output as evidence.
 
 ## Classroom Example
 
-- Familiar `airquality` data
-- May-August: training rows
-- September: validation rows
-- Frozen formula from prior weeks
-- Practice bundle, not Project 2 evidence
+- Familiar `airquality` teaching data, not Project 2 data
+- Complete ozone, temperature and wind observations
+- May–August: training; September: validation
+- Frozen formula: ozone ~ temperature + wind
 
-## Checked Modeling Rows
-
-```r
-model_data <- airquality |>
-  transmute(
-    observation_id = row_number(),
-    month = factor(month.abb[Month]),
-    ozone_ppb = Ozone,
-    temperature_f = Temp,
-    wind_mph = Wind
-  ) |>
-  filter(complete.cases(ozone_ppb, temperature_f, wind_mph))
-```
-
-## Frozen Analysis
-
-```r
-training <- model_data |> filter(month != "Sep")
-validation <- model_data |> filter(month == "Sep")
-
-fit <- lm(
-  ozone_ppb ~ temperature_f + wind_mph,
-  data = training
-)
-```
+We will inspect the output together. No new fitting method is required.
 
 ## First Reconciliation
 
@@ -114,258 +97,113 @@ fit <- lm(
 | Training rows | 87 |
 | Validation rows | 29 |
 | Required predictions | 29 |
-| Frozen formula | temperature + wind |
+
+Could 29 prediction rows still be wrong?
+
+Check observation identifiers and order, not just the count.
 
 ## One Figure, One Main Job
 
-> How closely do frozen-model predictions agree with observed September ozone?
+> How closely do frozen-model predictions agree with measured September ozone?
 
-Choose the display after stating the question.
+Before looking at the graph:
+
+- What does one point represent?
+- Which variable belongs on each axis?
+- What units are needed?
 
 ## Observed Versus Predicted
 
+In the instructor's R demonstration:
+
 ```r
-ggplot(prediction_table,
-       aes(observed_ozone_ppb, prediction_ppb)) +
-  geom_abline(
-    slope = 1, intercept = 0,
-    linetype = "dashed"
-  ) +
-  geom_point()
+print(validation_plot)
 ```
+
+One point represents one complete September observation.
+
+Horizontal axis: observed ozone (ppb).<br>
+Vertical axis: predicted ozone (ppb).
 
 ## The Identity Line
 
-- On line: observed equals predicted
-- Above line: model overpredicts
-- Below line: model underpredicts
-- Distance: visible prediction error
+The dashed line is **y = x**, where observed equals predicted.
+
+- Above it: predicted exceeds observed
+- Below it: predicted is lower than observed
+
+If observed is 30 ppb and predicted is 20 ppb, where is the point?
+What does it tell us?
+
+Always read the axis labels before interpreting the line.
 
 ## A Figure Contract
 
-- Meaning of one mark
-- Variables and units
-- Population or subset
-- Honest scale
-- Explained reference lines
-- Traceable annotations
+Check the point meaning, variables, units, subset and reference line.
 
-## Labels Carry Evidence
+**Write privately:** one sentence explaining this figure and one limitation.
 
-```r
-labs(
-  x = "Observed ozone (ppb)",
-  y = "Predicted ozone (ppb)",
-  caption = paste(
-    "Each point is one of", nrow(validation),
-    "complete September observations."
-  )
-)
-```
-
-## Caption Test
-
-A useful caption states:
-
-1. What is displayed
-2. How to read it
-3. What pattern matters
-4. What limitation remains
+Then discuss: if the axes were exchanged, would “above the line” mean the
+same thing?
 
 ## Weak Caption
 
 > Figure 3. Model predictions.
 
-It names the object but carries almost no evidence.
+What would a reader still need to know?
 
 ## Stronger Caption
 
 > Observed and predicted ozone for 29 complete September observations. The
-> dashed line marks perfect agreement. Average error is below the mean baseline,
-> but one error remains large and the check covers September only.
+> dashed line marks exact agreement. This check describes one month and does
+> not establish performance in every season.
 
-## Generate, Do Not Re-Type
-
-```r
-write.csv(results, results_path, row.names = FALSE)
-write.csv(
-  prediction_table,
-  predictions_path,
-  row.names = FALSE
-)
-ggsave(figure_path, validation_plot)
-```
+A claim about beating a baseline also needs checked numerical evidence.
 
 ## Exact And Display Values
 
-- CSV: full numeric precision
-- PDF: sensible rounding
-- Caption: same value and unit
-- Audit: declared tolerance
-
-Rounding is allowed; contradiction is not.
-
-## Artifact Manifest
-
-```r
-manifest <- tibble(
-  artifact = c(
-    "results.csv", "predictions.csv", "figure.png"
-  ),
-  role = c(
-    "exact values", "row evidence", "visual evidence"
-  )
-)
-```
-
-## Read It Back
-
-```r
-results_check <- read.csv(results_path)
-predictions_check <- read.csv(predictions_path)
-
-stopifnot(
-  nrow(results_check) == 1,
-  nrow(predictions_check) == nrow(validation)
-)
-```
-
-## Source Identifier Check
-
-```r
-stopifnot(identical(
-  predictions_check$observation_id,
-  validation$observation_id
-))
-```
-
-Order is evidence, not formatting.
-
-## Meeting 1 Exit Ticket
-
-Which artifact is authoritative for:
-
-- exact metrics?
-- row-level predictions?
-- interpretation and limitations?
-- reproducible computation?
-
-## Clean-Run Rehearsal
-
-1. New folder
-2. Required inputs only
-3. Restart R
-4. Run first line to last
-5. Inspect new outputs
-6. Read back and check
-
-## Hidden-State Failure
-
-```r
-# Works only because fit exists in the workspace
-predictions <- predict(fit, newdata = validation)
-```
-
-If `fit` is not created earlier in the script, the bundle is not reproducible.
-
-## Cross-Artifact Audit
-
-```r
-artifact_audit <- tibble(
-  item, reported_value, computed_value,
-  tolerance,
-  status = if_else(
-    abs(reported_value - computed_value) <= tolerance,
-    "agrees", "mismatch"
-  )
-)
-```
-
-## Tolerance Zero
-
-Use exact agreement for:
-
-- row counts
-- observation identifiers
-- prediction order
-- formula text
-- categorical labels
-
-## Small Display Tolerance
-
-| Exact CSV | PDF display | Difference |
+| Stored MAE | Report display | Difference |
 |---:|---:|---:|
-| 14.89114 | 14.89 | 0.00114 |
+| 14.89114 ppb | 14.89 ppb | 0.00114 ppb |
 
-A declared `0.01` tolerance accepts the display value.
+A declared display tolerance of 0.01 ppb accepts this rounding.
+
+Row counts and observation identifiers need exact agreement.
 
 ## Three Deliberate Mismatches
 
-- Training rows: 116 reported, 87 computed
-- Prediction rows: 28 reported, 29 computed
-- Validation RMSE: 15.80 reported, 17.94 computed
+| Draft report or file | Checked result |
+|---|---|
+| 116 training rows | 87 training rows |
+| 28 prediction rows | 29 required predictions |
+| Validation RMSE 15.80 ppb | Validation RMSE 17.94 ppb |
 
-Each needs a source and repair.
+With a neighbour, choose one disagreement. What would you inspect first?
 
-## Release-Blocking Findings
-
-- Missing prediction row
-- Formula disagreement
-- Wrong training subset
-- Unexplained rerun difference
-- Manually edited generated output
-
-Stop and repair the source.
+These are supplied teaching errors, not actual student submissions.
 
 ## Never Repair Evidence By Hand
 
-Wrong:
+1. Inspect inputs and the code that generated the result.
+2. Establish which result is supported by the checks.
+3. Repair the source if needed and regenerate the outputs.
+4. Update the report and check agreement again.
 
-> Change the CSV cell until it matches the PDF.
+Complete this sentence with a concrete check:
 
-Right:
-
-> Find the generating code, rerun it, then update dependent artifacts.
-
-## Claim Ledger
-
-| Claim | Evidence | Scope | Limitation |
-|---|---|---|---|
-| Beats baseline | Validation RMSE | September | One period |
-| Adjusted association | Coefficient | Observed range | Not causal |
-| Sensitivity result | Declared refit | One rule | Not selection |
-
-## Four Different Claim Types
-
-- Description
-- Association
-- Prediction
-- Causation
-
-Do not move between them silently.
+“I would compare ___ with ___ because ___.”
 
 ## Average Error Is Not Every Error
 
-Validation RMSE: about 17.9 ppb
+Checked September results:
 
-Validation MAE: about 14.9 ppb
+- Model RMSE: about 17.9 ppb
+- Mean-training-response baseline RMSE: about 27.7 ppb
+- Model MAE: about 14.9 ppb
+- Largest absolute error: about 42.7 ppb
 
-Largest absolute error: over 40 ppb
-
-## Baseline Comparison
-
-The frozen model has lower validation RMSE than the mean-training-response
-baseline.
-
-This supports one comparative prediction claim—not universal accuracy.
-
-## Sensitivity Has A Declared Role
-
-The sensitivity refit has lower validation RMSE here.
-
-Report the contrast.
-
-Do not silently replace the frozen primary model.
+The model has lower RMSE than the baseline here. Does that establish
+accuracy on every day?
 
 ## AI-Polished Conclusion
 
@@ -373,81 +211,92 @@ Do not silently replace the frozen primary model.
 > validation RMSE means every day is predicted accurately and the model will
 > generalize to all seasons.
 
-Fluent, numerical, and wrong.
-
-## Split At Logical Connectors
-
-> RMSE is below baseline, **so** every day is accurate.
-
-The premise is supported.
-
-The conclusion does not follow.
+**Work individually for three minutes.** Keep the supported comparison and
+write a two-sentence replacement. Remove the unsupported claims.
 
 ## Claim-Level AI Audit
 
-| Claim | Verdict |
+| Claim | Evidence check |
 |---|---|
-| Causes high ozone | Unsupported |
-| RMSE below baseline | Supported |
-| Every day accurate | Contradicted |
-| All seasons | Unsupported |
+| Weather causes high ozone | Observational association does not establish causation |
+| RMSE below baseline | Supported on these validation observations |
+| Every day accurate | Contradicted by the large individual error |
+| All seasons | Not established by a September-only check |
 
 ## Repair Rules
 
-- Retain supported claims
-- Add checked numbers and units
-- Weaken scope when evidence is narrow
-- State important failures
-- Delete unsupported causation
+- Keep supported comparisons with their units and scope.
+- State the important limitation or failure.
+- Report the declared sensitivity refit separately.
 
-## AI-Use Appendix
+A better sensitivity result does not justify silently replacing the frozen
+primary model after inspecting validation performance.
 
-- Task and tool
-- Prompt or request
-- Material output used
-- Checks performed
-- Changes and rejected claims
-- Human reviewer
+## Clean-Run Rehearsal
 
-## Group Sign-Off
+Put these actions in order, then watch the instructor's short rerun:
 
-Every member can:
+- inspect and read back the new outputs;
+- restart R without restoring the old workspace;
+- load the required inputs through the script;
+- run the script from the first line to the last.
 
-- locate producing code;
-- explain formula and metric;
-- interpret one figure;
-- state sensitivity and limitation;
-- describe contribution and AI use.
+Reproducing the result does not, by itself, establish correctness.
 
-## Project 2 Files
+## Hidden-State Failure
 
-```text
-group-01-project-2.pdf
-group-01-project2.R
-group-01-project2-results.csv
-group-01-validation-predictions.csv
+```r
+# This requires fit to have been created earlier.
+predictions <- predict(fit, newdata = validation)
 ```
 
-Exact date remains to be announced.
+If the source never creates `fit`, the old workspace may hide the problem.
 
-## Final Release Decision
-
-- **Ready:** all required evidence agrees
-- **Repair:** known source and bounded correction
-- **Escalate:** unexplained or material inconsistency
-
-Never choose “ready enough.”
+The script must recreate the objects it needs from the declared inputs.
 
 ## End-Of-Course Standard
 
-Another person can:
+Another person should be able to run the source, recover the outputs and
+trace the important claims to evidence.
 
-1. Run the source
-2. Recover the artifacts
-3. Trace every important claim
-4. See the limitations
-5. Understand the AI contribution
+**Your turn:** name one check you personally can explain for your project.
+Then name one unresolved problem that would block submission and its next step.
+
+Every group member remains responsible for understanding the main result,
+its limitations and any AI assistance used.
+
+## Your Questions And Revision Plan
+
+Bring the question or topic, your attempted step and what remains unclear.
+
+We will discuss selected methods using different examples.
+
+Choose one task to attempt again independently. Change an input and predict
+what should change. Read generated code rather than memorizing it.
+
+The practice-solutions release date will be confirmed separately.
+
+## Final Arrangements
+
+**Sunday, 13 December 2026 · 09:00–11:00 UAE time**<br>
+**D04101, Main Campus**
+
+- Individual paper examination
+- Two A4 sheets handwritten by you, both sides permitted
+- No calculator, software execution or electronic assistance
+- Cumulative Weeks 1–15, with no new concepts in this consolidation session
+
+Use the [final preparation guide](../assessments/final.qmd).
+Bring attempted work to the TA or instructor if you need help.
 
 ## Final Exit Ticket
 
+**70–75 minutes · Individual · Ungraded**
+
 Why can individually plausible artifacts still form an indefensible submission?
+
+Give one concrete example of a disagreement between files, explain why it
+matters, and describe how you would investigate and repair it.
+
+Submit your individual response in Blackboard. A partial explanation with a
+specific uncertainty is welcome. No code or file upload is required.

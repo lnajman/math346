@@ -20,6 +20,13 @@ the motivation and the kind of feedback being requested.
 
 ## Status at a Glance
 
+The Week 15 slides are streamlined to one 75-minute consolidation
+session for 7/8 December, with 28 slides including the title and
+one individual Blackboard exit at 70-75 minutes. The halfway exit
+and unused workflow slides are removed. The aligned instructor
+script remains private. No new concepts or exam-scope changes.
+Commit, push and publication are authorized on 7 December.
+
 On 7 December, the Week 15 slides repeat the final preparation guide
 clarification: consolidation helps prepare for the final, introduces
 no new concepts and requires no script memorization, reproduction of
