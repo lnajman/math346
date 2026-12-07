@@ -2226,11 +2226,14 @@ table { font-size: .95rem; }
    
   <ul class="collapse">
   <li><a href="#route" id="toc-route" class="nav-link active" data-scroll-target="#route">Your route</a></li>
-  <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup">Setup</a></li>
-  <li><a href="#meeting-one" id="toc-meeting-one" class="nav-link" data-scroll-target="#meeting-one">Meeting 1 · Give each artifact a job</a></li>
-  <li><a href="#meeting-two" id="toc-meeting-two" class="nav-link" data-scroll-target="#meeting-two">Meeting 2 · Reconcile values and claims</a></li>
-  <li><a href="#ai-audit" id="toc-ai-audit" class="nav-link" data-scroll-target="#ai-audit">Guided audit · Check every clause in generated prose</a></li>
-  <li><a href="#practice" id="toc-practice" class="nav-link" data-scroll-target="#practice">Practice and final project transfer</a></li>
+  <li><a href="#classroom-plan" id="toc-classroom-plan" class="nav-link" data-scroll-target="#classroom-plan">One 75-minute classroom session</a></li>
+  <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup">Optional reference-code setup</a></li>
+  <li><a href="#meeting-one" id="toc-meeting-one" class="nav-link" data-scroll-target="#meeting-one">Files and figures: give each artifact a job</a></li>
+  <li><a href="#meeting-two" id="toc-meeting-two" class="nav-link" data-scroll-target="#meeting-two">Reconcile values and claims</a></li>
+  <li><a href="#ai-audit" id="toc-ai-audit" class="nav-link" data-scroll-target="#ai-audit">Check every clause in generated prose</a></li>
+  <li><a href="#clean-run" id="toc-clean-run" class="nav-link" data-scroll-target="#clean-run">Clean-run reminder</a></li>
+  <li><a href="#practice" id="toc-practice" class="nav-link" data-scroll-target="#practice">Optional practice and final project transfer</a></li>
+  <li><a href="#classroom-exit" id="toc-classroom-exit" class="nav-link" data-scroll-target="#classroom-exit">Final classroom exit</a></li>
   </ul>
 </nav>
 </div>
@@ -2239,7 +2242,7 @@ table { font-size: .95rem; }
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Week 15 · Make the evidence agree before you communicate it</h1>
-<p class="subtitle lead">MATH 346 course companion · Figures, files and defensible claims</p>
+<p class="subtitle lead">MATH 346 course companion · One consolidation session, 7–8 December</p>
 </div>
 
 
@@ -2266,21 +2269,91 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Use this chapter with the <a href="https://lnajman.github.io/math346/companion/how-to-use.html">companion reading guide</a>. <strong>Nothing in this chapter is collected or graded.</strong> The approved syllabus, workload guide and Blackboard remain authoritative.</p>
+<p>Use this chapter with the <a href="https://lnajman.github.io/math346/companion/how-to-use.html">companion reading guide</a>. <strong>The reading and self-checks are not collected or graded.</strong> The single classroom exit is submitted in Blackboard and remains ungraded. The approved syllabus, workload guide and Blackboard remain authoritative.</p>
 </div>
 </div>
 <section id="route" class="level2">
 <h2 class="anchored" data-anchor-id="route">Your route</h2>
 <p><strong>Can another reader reproduce your results and trace each important sentence to the same evidence?</strong></p>
 <p>We bring the familiar model, files and interpretation together. A runnable script, plausible CSV and readable report can disagree. This chapter shows how to generate and inspect an evidence bundle, read a prediction figure, find inconsistencies and repair overstrong generated prose.</p>
-<p><a href="#before-start">Before you start</a> · <a href="#words">Words used here</a> · <a href="#setup">Setup</a> · <a href="#meeting-one">Meeting 1</a> · <a href="#meeting-two">Meeting 2</a> · <a href="#ai-audit">AI audit</a> · <a href="#practice">Practice and project transfer</a>.</p>
+<p><a href="#classroom-plan">Classroom plan</a> · <a href="#before-start">Before you start</a> · <a href="#words">Words used here</a> · <a href="#setup">Optional code setup</a> · <a href="#meeting-one">Files and figures</a> · <a href="#meeting-two">Values and claims</a> · <a href="#ai-audit">AI audit</a> · <a href="#classroom-exit">Final classroom exit</a>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Consolidation to help you prepare for the final
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Our on-campus session is <strong>7 December for the Monday/Wednesday section</strong> and <strong>8 December for the Tuesday/Thursday section</strong>. Each section has <strong>one 75-minute consolidation session</strong>, with one exit in the final five minutes.</p>
+<p><strong>There are no new concepts. You do not need to memorize the Week 15 scripts, reproduce the complete workflows, or complete every exercise.</strong> We will practise applying familiar skills together and address questions from your practice attempt.</p>
+<p>The longer explanations, full code and extra self-checks below are <strong>optional reference material</strong>, not an additional checklist to master. The final remains cumulative across Weeks 1–15; see the <a href="https://lnajman.github.io/math346/assessments/final.html">final preparation guide</a>.</p>
+</div>
+</div>
+</section>
+<section id="classroom-plan" class="level2">
+<h2 class="anchored" data-anchor-id="classroom-plan">One 75-minute classroom session</h2>
+<p>Follow the <a href="https://lnajman.github.io/math346/slides/week-15.html">streamlined slides</a> in class. This chapter provides explanations to revisit where useful.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Minutes</th>
+<th>Activity</th>
+<th>Companion reference</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>00–08</td>
+<td>Retrieve and explain</td>
+<td><a href="#clean-run">Clean runs and correctness</a></td>
+</tr>
+<tr class="even">
+<td>08–18</td>
+<td>Trace the evidence</td>
+<td><a href="#meeting-one">Files and their roles</a></td>
+</tr>
+<tr class="odd">
+<td>18–30</td>
+<td>Read a figure and write a caption</td>
+<td><a href="#caption">Figure and caption</a></td>
+</tr>
+<tr class="even">
+<td>30–42</td>
+<td>Investigate disagreement between files</td>
+<td><a href="#meeting-two">Values and claims</a></td>
+</tr>
+<tr class="odd">
+<td>42–52</td>
+<td>Check the claims</td>
+<td><a href="#ai-audit">AI audit</a></td>
+</tr>
+<tr class="even">
+<td>52–60</td>
+<td>Rehearse a clean run</td>
+<td><a href="#clean-run">Clean-run reminder</a></td>
+</tr>
+<tr class="odd">
+<td>60–70</td>
+<td>Your questions and final preparation</td>
+<td><a href="#practice">Revision and project transfer</a></td>
+</tr>
+<tr class="even">
+<td>70–75</td>
+<td>One individual Blackboard exit</td>
+<td><a href="#classroom-exit">Final exit question</a></td>
+</tr>
+</tbody>
+</table>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>A first 30-minute session
+<span class="screen-reader-only">Tip</span>Optional short reading route
 </div>
 </div>
 <div class="callout-body-container callout-body">
@@ -2289,14 +2362,14 @@ Note
 <li>Check setup and the role of each artifact.</li>
 <li>Inspect the declared training/validation split and prediction figure.</li>
 <li>Try a caption, then read the saved-file checks.</li>
-<li>Identify one deliberate audit mismatch and choose your next Core step.</li>
+<li>Identify one deliberate audit mismatch and choose one useful next step.</li>
 </ol>
-<p>Read displayed results when jumping ahead; run code in order when returning to your script. The full route is Core <strong>1, 4, 5, 6, 8, 12</strong>, selective Guided <strong>2, 3, 7, 9, 10, 11</strong>, with <strong>no Extension exercises</strong>. Reading and selected lab/exercise work share the <strong>90–120-minute ordinary-week practice budget</strong>. Project work remains separately scheduled. Both class meetings retain 75 minutes and a final five-minute individual exit; follow any announced reduced selection.</p>
+<p>Read displayed results when jumping ahead. If you choose to run a reference, run its code in order. The exercise links later on this page help you find targeted practice; they do not require you to finish the whole set. Project work remains separately scheduled under its existing instructions.</p>
 </div>
 </div>
 <section id="before-start" class="level3">
 <h3 class="anchored" data-anchor-id="before-start">Before you start</h3>
-<p>Use <a href="https://lnajman.github.io/math346/companion/week-13.html">Week 13</a> for formulas, residuals and error metrics, and <a href="https://lnajman.github.io/math346/companion/week-14.html">Week 14</a> for retaining model evidence and sensitivity. You should recognize source IDs, CSVs and checked function calls. This chapter introduces no new model or dataset.</p>
+<p>Use <a href="https://lnajman.github.io/math346/companion/week-13.html">Week 13</a> for formulas, residuals and error metrics, and <a href="https://lnajman.github.io/math346/companion/week-14.html">Week 14</a> for retaining model evidence and sensitivity. You should recognize source IDs, CSVs and checked function calls. The session introduces no new concepts, model or dataset.</p>
 <p>Slides provide lecture flow, this chapter explains and checks it, and selected labs/exercises provide practice. You do not need to author Quarto: Project 2 still uses the approved report template exported to PDF, R source and required CSV files. The <code>airquality</code> outputs below are practice artifacts, not project submission evidence.</p>
 <div id="words" class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -2379,7 +2452,8 @@ Note
 </section>
 </section>
 <section id="setup" class="level2">
-<h2 class="anchored" data-anchor-id="setup">Setup</h2>
+<h2 class="anchored" data-anchor-id="setup">Optional reference-code setup</h2>
+<p>You can follow the consolidation session by reading the displayed results and watching the instructor’s demonstrations. The setup below is only for students who choose to run the longer reference examples; it is not extra preparation required before the session.</p>
 <p>Use R 4.1 or later, <code>dplyr</code> and <code>ggplot2</code>. Save the <a href="downloads/week15-evidence-bundle.R">bundle starter</a> and <a href="downloads/week15-cross-artifact-audit.R">audit starter</a> in a <code>week15/</code> folder. The <a href="downloads/week15-ai-conclusion-review.R">AI critique target</a> is for selected Guided 11 work; no AI account or external call is needed. All examples use built-in data, not private group files.</p>
 <p>Run this from your <code>week15/</code> folder:</p>
 <div class="cell">
@@ -2403,8 +2477,8 @@ Note
 <p>Each complete reference rebuilds its own objects. Keep the saved scripts separate; running the next reference deliberately replaces names such as <code>fit</code> and <code>model_data</code>. Evidence chunks use the reference object names; run that reference first, or adapt the names to your own completed starter.</p>
 </section>
 <section id="meeting-one" class="level2">
-<h2 class="anchored" data-anchor-id="meeting-one">Meeting 1 · Give each artifact a job</h2>
-<p><strong>Slide cues:</strong> “The Submission Is A System”, “Five Artifacts”, “Correct Separately Is Not Enough” and “Freeze Before Polishing”.</p>
+<h2 class="anchored" data-anchor-id="meeting-one">Files and figures: give each artifact a job</h2>
+<p><strong>Slide cues:</strong> “The Submission Is A System”, “Five Artifacts” and “First Reconciliation”.</p>
 <p>The five artifacts are R source, results CSV, prediction CSV, figure and PDF report.</p>
 <p><strong>Predict in a private comment first:</strong> a results CSV reports 29 validation predictions. Does that prove there are 29 correctly aligned prediction rows? Name the artifact and check needed before trusting the statement.</p>
 <details>
@@ -2456,9 +2530,9 @@ Compare the artifact roles
 </details>
 <section id="bundle" class="level3">
 <h3 class="anchored" data-anchor-id="bundle">Generate one declared classroom bundle</h3>
-<p><strong>Slide cues:</strong> “Classroom Example”, “Checked Modeling Rows”, “Frozen Analysis”, “First Reconciliation”, “Generate, Do Not Re-Type”, “Artifact Manifest” and “Read It Back”.</p>
+<p><strong>Slide cues:</strong> “Classroom Example” and “First Reconciliation”.</p>
 <p>The observation is a recorded New York day in May–September 1973; ozone is in ppb, temperature in degrees F and wind in mph. This example fits <code>ozone_ppb ~ temperature_f + wind_mph</code> on <strong>May–August only</strong>: 87 complete rows. September supplies <strong>29 validation rows</strong>. Do not reuse the Week 13 model fitted on all 116 rows: it would already include these validation observations.</p>
-<p>For Core 1/5/12, identify the producing code, expected files and read-back checks in your starter before opening the reference. Its output is three evidence artifacts plus a manifest—not a PDF report.</p>
+<p>If you choose to explore exercises 1, 5 or 12, identify the producing code, expected files and read-back checks before opening the reference. This longer optional example produces three evidence artifacts plus a manifest—not a PDF report. The classroom session does not require you to build the full bundle.</p>
 <details>
 <summary>
 Reference version · Generate and read back the evidence
@@ -2666,7 +2740,7 @@ Attaching package: &#39;dplyr&#39;</code></pre>
 </section>
 <section id="saved-files" class="level3">
 <h3 class="anchored" data-anchor-id="saved-files">Inspect the saved evidence, not only memory</h3>
-<p><strong>Slide cues:</strong> “Exact And Display Values”, “Source Identifier Check” and “A Figure Contract”.</p>
+<p><strong>Slide cues:</strong> “First Reconciliation”, “Exact And Display Values” and “Clean-Run Rehearsal”. The detailed checks below are optional reference code.</p>
 <p>These checks use the reference object names. Run the bundle reference first, or adapt the names to your completed starter. <code>read.csv</code> in that reference created the <code>*_check</code> objects from the newly written files.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(validation_plot)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2707,11 +2781,11 @@ Attaching package: &#39;dplyr&#39;</code></pre>
 <span id="cb15-28"><a href="#cb15-28" aria-hidden="true" tabindex="-1"></a>          predictions_check<span class="sc">$</span>prediction_ppb <span class="sc">-</span> predictions_check<span class="sc">$</span>residual_ppb)) <span class="sc">&lt;</span> <span class="fl">1e-10</span></span>
 <span id="cb15-29"><a href="#cb15-29" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>A silent <code>stopifnot</code> means its conditions passed; an error names the failed condition. Reading the saved CSV can reveal a stale file, omitted column or lost row that a correct in-memory table would not show. Count checks need identity and order checks too. In a new folder, a complete run should need only the saved source, declared inputs and packages—not objects left in memory. This is Core 12’s clean-run rehearsal.</p>
+<p>A silent <code>stopifnot</code> means its conditions passed; an error names the failed condition. Reading the saved CSV can reveal a stale file, omitted column or lost row that a correct in-memory table would not show. Count checks need identity and order checks too. In a new folder, a complete run should need only the saved source, declared inputs and packages—not objects left in memory. This supports the clean-run practice in exercise 12 if you choose to revisit it.</p>
 </section>
 <section id="caption" class="level3">
 <h3 class="anchored" data-anchor-id="caption">Make the caption carry evidence</h3>
-<p><strong>Slide cues:</strong> “One Figure, One Main Job”, “Observed Versus Predicted”, “The Identity Line”, “Caption Test” and “Stronger Caption”.</p>
+<p><strong>Slide cues:</strong> “One Figure, One Main Job”, “Observed Versus Predicted”, “The Identity Line”, “A Figure Contract”, “Weak Caption” and “Stronger Caption”.</p>
 <p>The horizontal axis is <strong>observed</strong> ozone and the vertical axis is <strong>predicted</strong> ozone, in ppb. One point is one complete September observation; the dashed line has slope 1 and intercept 0, so it marks equality. The label is an original source ID, not a point’s position in the 29-row table. One prediction is below zero: that is a limitation of the unconstrained linear model, not a negative source measurement. Keep that prediction visible rather than clipping it out of the display.</p>
 <p><strong>Think first:</strong> count points above versus below the dashed line. What direction of error does that suggest, and what does it show that RMSE alone does not? Check the row counts in the reveal if points overlap.</p>
 <p><strong>Predict in a private comment first:</strong> for Core 4, draft your caption in your script before expanding. Use its four sentences to name the subset/variables, explain the line, describe a checked pattern and state a limitation. Think through whether a point above the line is overpredicted or underpredicted.</p>
@@ -2740,22 +2814,22 @@ Compare the figure reading and a possible caption
 </blockquote>
 <p><strong>If your answer differed,</strong> you may have swapped the axes, mistaken the identity line for a fitted trend, overlooked the directional pattern, or read the lower-average-error claim as if every prediction were close. This is one possible caption, not a unique required answer.</p>
 </details>
-<p><strong>Individual in-class exit, final five minutes:</strong> which artifact is authoritative for exact metrics, row-level predictions, interpretation and limitations, and reproducible computation? Follow the announced classroom route.</p>
+<p><strong>Optional reflection, no submission:</strong> which artifact would you inspect for exact metrics, row-level predictions, interpretation and limitations, or reproducible computation? No file is automatically correct: identify its role and the check needed to trust its contents.</p>
 <p><strong>Self-check (no submission):</strong> a saved prediction file has all 29 correct IDs, but its rows are permuted relative to validation. Which check detects this, and what must stay together when repairing the order?</p>
 <details>
 <summary>
-Compare the Meeting 1 self-check
+Compare the row-alignment self-check
 </summary>
 <p><code>identical</code> on the two ID vectors fails the declared order contract. Reorder whole ID-linked rows, or align by ID and verify the contract afterward; do not sort the prediction values separately. A count or ID-set check alone misses this order difference.</p>
 </details>
 </section>
 </section>
 <section id="meeting-two" class="level2">
-<h2 class="anchored" data-anchor-id="meeting-two">Meeting 2 · Reconcile values and claims</h2>
-<p><strong>Slide cues:</strong> “Clean-Run Rehearsal”, “Hidden-State Failure”, “Cross-Artifact Audit”, “Tolerance Zero”, “Small Display Tolerance” and “Three Deliberate Mismatches”.</p>
+<h2 class="anchored" data-anchor-id="meeting-two">Reconcile values and claims</h2>
+<p><strong>Slide cues:</strong> “Exact And Display Values”, “Three Deliberate Mismatches” and “Never Repair Evidence By Hand”.</p>
 <section id="audit" class="level3">
 <h3 class="anchored" data-anchor-id="audit">Passing an audit script is not agreement</h3>
-<p>For Core 6, compare the proposed reported values with the earlier saved results: training rows 116, validation rows 29, prediction rows 28, RMSE 15.80 and MAE 14.89. Which look like stale or incorrect values, and which are acceptable rounding? Think first, then compare the complete audit. These deliberately wrong reported values do not mean the correctly generated prediction CSV above actually lost a row.</p>
+<p>For optional practice with exercise 6, compare the proposed reported values with the earlier saved results: training rows 116, validation rows 29, prediction rows 28, RMSE 15.80 and MAE 14.89. Which look like stale or incorrect values, and which are acceptable rounding? Think first, then compare the complete audit. These deliberately wrong reported values do not mean the correctly generated prediction CSV above actually lost a row.</p>
 <p>The reference below is self-contained for a fresh session. It <strong>constructs</strong> reported/computed vectors to illustrate mismatches; it does not parse an actual PDF or read the preceding bundle’s CSV files. The saved-file checks above are the separate check of those files.</p>
 <details>
 <summary>
@@ -2902,7 +2976,7 @@ Reference version · Find the deliberate disagreements
 </section>
 <section id="keep-sensitivity-in-its-declared-role" class="level3">
 <h3 class="anchored" data-anchor-id="keep-sensitivity-in-its-declared-role">Keep sensitivity in its declared role</h3>
-<p><strong>Slide cues:</strong> “Sensitivity Has A Declared Role”, “Average Error Is Not Every Error” and “Baseline Comparison”.</p>
+<p><strong>Slide cues:</strong> “Average Error Is Not Every Error” and “Repair Rules”.</p>
 <p><strong>Predict · Think first:</strong> sensitivity validation RMSE is about <strong>16.68 ppb</strong>, lower than the primary model’s 17.94 ppb. Should the sensitivity model silently replace the frozen primary model?</p>
 <details>
 <summary>
@@ -2914,8 +2988,8 @@ Compare the sensitivity interpretation
 </section>
 <section id="ledger" class="level3">
 <h3 class="anchored" data-anchor-id="ledger">Build the conclusion from a claim ledger</h3>
-<p><strong>Slide cues:</strong> “Claim Ledger”, “Four Different Claim Types” and “Repair Rules”.</p>
-<p>For Core 8, make each statement traceable before polishing prose:</p>
+<p><strong>Slide cues:</strong> “AI-Polished Conclusion”, “Claim-Level AI Audit” and “Repair Rules”.</p>
+<p>As an optional way to revisit exercise 8, make each statement traceable before polishing prose:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -2956,9 +3030,9 @@ Compare the sensitivity interpretation
 </section>
 </section>
 <section id="ai-audit" class="level2">
-<h2 class="anchored" data-anchor-id="ai-audit">Guided audit · Check every clause in generated prose</h2>
-<p><strong>Slide cues:</strong> “AI-Polished Conclusion”, “Split At Logical Connectors”, “Claim-Level AI Audit” and “Repair Rules”.</p>
-<p>Use selectively for Guided 11; this is not a second required lab. Read the supplied paragraph before the evidence reveal:</p>
+<h2 class="anchored" data-anchor-id="ai-audit">Check every clause in generated prose</h2>
+<p><strong>Slide cues:</strong> “AI-Polished Conclusion”, “Claim-Level AI Audit” and “Repair Rules”.</p>
+<p>In class, attempt the short claim repair shown on the slide. The longer paragraph and complete code below are optional reference material, also useful for selected practice with exercise 11. Read the paragraph before the reveal:</p>
 <blockquote class="blockquote">
 <p>“The model proves that hot, calm weather causes high ozone. Its validation RMSE is lower than the mean baseline, so every September day is predicted accurately and the model will generalize to all seasons. The sensitivity refit has lower validation RMSE and should replace the frozen model. The clear figure means that limitations are negligible.”</p>
 </blockquote>
@@ -3091,17 +3165,23 @@ Compare the evidence and run the supplied claim audit
 <p>A defensible conclusion states the declared split and formula, retains the baseline comparison, reports the large error and sensitivity result, and limits the claim to these complete September observations. It describes any coefficient as an adjusted association, not an established cause.</p>
 <p><strong>If your answer differed,</strong> you may have accepted the whole sentence because its first clause was numerically correct. Check each claim and logical connector, not just each number. Retain material AI assistance and human checks under the <a href="https://lnajman.github.io/math346/syllabus/ai-policy.html">course AI policy</a>. Do not upload private group/student information or assessment keys to an external tool.</p>
 </details>
-<p><strong>Individual in-class exit, final five minutes:</strong> “Why can individually plausible artifacts still form an indefensible submission?” Follow the announced classroom route.</p>
 <p><strong>Self-check (no submission):</strong> a release check returns <code>TRUE</code> for all row counts, but the PDF’s validation RMSE differs from the exact CSV by 2 ppb, beyond its 0.01 ppb tolerance. Does the count check settle the release decision? What next?</p>
 <details>
 <summary>
-Compare the Meeting 2 self-check
+Compare the numerical-agreement self-check
 </summary>
 <p>No. A passed count check says nothing about that metric disagreement. Trace the reported value to the generating analysis and saved file. Repair a stale report or the producing code as appropriate, rerun the affected checks and keep the release blocked until the material discrepancy is explained and corrected.</p>
 </details>
 </section>
+<section id="clean-run" class="level2">
+<h2 class="anchored" data-anchor-id="clean-run">Clean-run reminder</h2>
+<p><strong>Slide cues:</strong> “Clean-Run Rehearsal”, “Hidden-State Failure” and “End-Of-Course Standard”.</p>
+<p>Restart R without restoring the old workspace, then run the saved source from its first line so that it loads the inputs and creates every required object. Inspect and read back the new outputs. An old object such as <code>fit</code> must not hide a missing step in the script.</p>
+<p>This checks reproducibility, not mathematical correctness. Also check the calculation against its definition or a small case with an independently known answer. The instructor will demonstrate this in the consolidation session; you do not need to memorize the complete workflow.</p>
+</section>
 <section id="practice" class="level2">
-<h2 class="anchored" data-anchor-id="practice">Practice and final project transfer</h2>
+<h2 class="anchored" data-anchor-id="practice">Optional practice and final project transfer</h2>
+<p>Choose a resource that addresses a specific uncertainty. These labels locate exercises in the existing bank; they are not a new Week 15 homework checklist.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -3109,8 +3189,8 @@ Compare the Meeting 2 self-check
 </colgroup>
 <thead>
 <tr class="header">
-<th>Work</th>
-<th>Practice supported here</th>
+<th>Exercise-bank reference</th>
+<th>Optional practice supported here</th>
 </tr>
 </thead>
 <tbody>
@@ -3136,7 +3216,7 @@ Compare the Meeting 2 self-check
 </tr>
 </tbody>
 </table>
-<p>Keep this checked practice for your own use and any checkpoint requested on Blackboard. The classroom outputs must not be submitted as Project 2 evidence.</p>
+<p>Keep selected practice for your own use. Existing Project 2 requirements and Blackboard instructions remain unchanged. The classroom outputs must not be submitted as Project 2 evidence.</p>
 <details>
 <summary>
 Possible solutions · Compare after your attempt
@@ -3152,6 +3232,13 @@ Possible solutions · Compare after your attempt
 <p>If an object is missing, restart and rerun its defining reference, or adapt names to your completed starter. If a file is missing, check the current run’s temporary folder. If a clean rerun changes an important result without explanation, retain the evidence and ask for review rather than polishing around the discrepancy.</p>
 <p><strong>Where this fits:</strong> <a href="https://lnajman.github.io/math346/weeks/week-15.html">Week 15 notes</a> · <a href="https://lnajman.github.io/math346/slides/week-15.html">Slides</a> · <a href="https://lnajman.github.io/math346/labs/lab-15-evidence-reconciliation.html">Main lab</a> · <a href="https://lnajman.github.io/math346/labs/lab-15-ai-conclusion-review.html">AI-review lab</a> · <a href="https://lnajman.github.io/math346/weeks/week-15-exercises.html">Exercises</a>.</p>
 <p><a href="https://lnajman.github.io/math346/companion/index.html">Published companion chapters</a>.</p>
+</section>
+<section id="classroom-exit" class="level2">
+<h2 class="anchored" data-anchor-id="classroom-exit">Final classroom exit</h2>
+<p><strong>70–75 minutes · Individual · Ungraded · The only classroom exit in this session</strong></p>
+<p>Why can individually plausible artifacts still form an indefensible submission?</p>
+<p>Give one concrete example of a disagreement between files, explain why it matters, and describe how you would investigate and repair it.</p>
+<p>Submit your individual response in Blackboard. A partial explanation with a specific uncertainty is welcome. No code or file upload is required.</p>
 </section>
 
 </main>

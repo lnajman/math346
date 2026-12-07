@@ -1,13 +1,14 @@
 ---
 title: "Week 15 · Make the evidence agree before you communicate it"
-subtitle: "MATH 346 course companion · Figures, files and defensible claims"
+subtitle: "MATH 346 course companion · One consolidation session, 7–8 December"
 lang: en
 ---
 
 ::: {.callout-note}
 Use this chapter with the [companion reading guide](https://lnajman.github.io/math346/companion/how-to-use.html).
-**Nothing in this chapter is collected or graded.** The approved syllabus,
-workload guide and Blackboard remain authoritative.
+**The reading and self-checks are not collected or graded.** The single
+classroom exit is submitted in Blackboard and remains ungraded. The approved
+syllabus, workload guide and Blackboard remain authoritative.
 :::
 
 ## Your route {#route}
@@ -20,12 +21,46 @@ script, plausible CSV and readable report can disagree. This chapter shows how
 to generate and inspect an evidence bundle, read a prediction figure, find
 inconsistencies and repair overstrong generated prose.
 
-[Before you start](#before-start) · [Words used here](#words) · [Setup](#setup) ·
-[Meeting 1](#meeting-one) · [Meeting 2](#meeting-two) · [AI audit](#ai-audit) ·
-[Practice and project transfer](#practice).
+[Classroom plan](#classroom-plan) · [Before you start](#before-start) ·
+[Words used here](#words) · [Optional code setup](#setup) ·
+[Files and figures](#meeting-one) · [Values and claims](#meeting-two) ·
+[AI audit](#ai-audit) · [Final classroom exit](#classroom-exit).
+
+::: {.callout-note}
+## Consolidation to help you prepare for the final
+
+Our on-campus session is **7 December for the Monday/Wednesday section** and
+**8 December for the Tuesday/Thursday section**. Each section has **one
+75-minute consolidation session**, with one exit in the final five minutes.
+
+**There are no new concepts. You do not need to memorize the Week 15 scripts,
+reproduce the complete workflows, or complete every exercise.** We will practise
+applying familiar skills together and address questions from your practice attempt.
+
+The longer explanations, full code and extra self-checks below are **optional
+reference material**, not an additional checklist to master. The final remains
+cumulative across Weeks 1–15; see the
+[final preparation guide](https://lnajman.github.io/math346/assessments/final.html).
+:::
+
+## One 75-minute classroom session {#classroom-plan}
+
+Follow the [streamlined slides](https://lnajman.github.io/math346/slides/week-15.html)
+in class. This chapter provides explanations to revisit where useful.
+
+| Minutes | Activity | Companion reference |
+|---|---|---|
+| 00–08 | Retrieve and explain | [Clean runs and correctness](#clean-run) |
+| 08–18 | Trace the evidence | [Files and their roles](#meeting-one) |
+| 18–30 | Read a figure and write a caption | [Figure and caption](#caption) |
+| 30–42 | Investigate disagreement between files | [Values and claims](#meeting-two) |
+| 42–52 | Check the claims | [AI audit](#ai-audit) |
+| 52–60 | Rehearse a clean run | [Clean-run reminder](#clean-run) |
+| 60–70 | Your questions and final preparation | [Revision and project transfer](#practice) |
+| 70–75 | One individual Blackboard exit | [Final exit question](#classroom-exit) |
 
 ::: {.callout-tip}
-## A first 30-minute session
+## Optional short reading route
 
 Choose a stopping point within about 30 minutes and resume later. This is an
 untested stopping budget, not a completion promise.
@@ -33,14 +68,12 @@ untested stopping budget, not a completion promise.
 1. Check setup and the role of each artifact.
 2. Inspect the declared training/validation split and prediction figure.
 3. Try a caption, then read the saved-file checks.
-4. Identify one deliberate audit mismatch and choose your next Core step.
+4. Identify one deliberate audit mismatch and choose one useful next step.
 
-Read displayed results when jumping ahead; run code in order when returning to
-your script. The full route is Core **1, 4, 5, 6, 8, 12**, selective Guided
-**2, 3, 7, 9, 10, 11**, with **no Extension exercises**. Reading and selected
-lab/exercise work share the **90–120-minute ordinary-week practice budget**.
-Project work remains separately scheduled. Both class meetings retain 75 minutes
-and a final five-minute individual exit; follow any announced reduced selection.
+Read displayed results when jumping ahead. If you choose to run a reference,
+run its code in order. The exercise links later on this page help you find
+targeted practice; they do not require you to finish the whole set. Project
+work remains separately scheduled under its existing instructions.
 :::
 
 ### Before you start {#before-start}
@@ -49,7 +82,7 @@ Use [Week 13](https://lnajman.github.io/math346/companion/week-13.html) for
 formulas, residuals and error metrics, and
 [Week 14](https://lnajman.github.io/math346/companion/week-14.html) for retaining
 model evidence and sensitivity. You should recognize source IDs, CSVs and
-checked function calls. This chapter introduces no new model or dataset.
+checked function calls. The session introduces no new concepts, model or dataset.
 
 Slides provide lecture flow, this chapter explains and checks it, and selected
 labs/exercises provide practice. You do not need to author Quarto: Project 2
@@ -82,7 +115,12 @@ Read the producing code and artifact; explain what should agree; check the
 saved evidence; interpret with scope and limitations. Think first; write a
 private comment only where requested—see the [prediction guide](https://lnajman.github.io/math346/companion/how-to-use.html#read-explain-check-interpret).
 
-## Setup {#setup}
+## Optional reference-code setup {#setup}
+
+You can follow the consolidation session by reading the displayed results and
+watching the instructor's demonstrations. The setup below is only for students
+who choose to run the longer reference examples; it is not extra preparation
+required before the session.
 
 Use R 4.1 or later, `dplyr` and `ggplot2`. Save the
 [bundle starter](downloads/week15-evidence-bundle.R) and
@@ -135,10 +173,10 @@ separate; running the next reference deliberately replaces names such as `fit`
 and `model_data`. Evidence chunks use the reference object names; run that
 reference first, or adapt the names to your own completed starter.
 
-## Meeting 1 · Give each artifact a job {#meeting-one}
+## Files and figures: give each artifact a job {#meeting-one}
 
-**Slide cues:** “The Submission Is A System”, “Five Artifacts”,
-“Correct Separately Is Not Enough” and “Freeze Before Polishing”.
+**Slide cues:** “The Submission Is A System”, “Five Artifacts” and
+“First Reconciliation”.
 
 The five artifacts are R source, results CSV, prediction CSV, figure and PDF report.
 
@@ -166,8 +204,7 @@ of the actual saved predictions.
 
 ### Generate one declared classroom bundle {#bundle}
 
-**Slide cues:** “Classroom Example”, “Checked Modeling Rows”, “Frozen Analysis”,
-“First Reconciliation”, “Generate, Do Not Re-Type”, “Artifact Manifest” and “Read It Back”.
+**Slide cues:** “Classroom Example” and “First Reconciliation”.
 
 The observation is a recorded New York day in May–September 1973; ozone is in
 ppb, temperature in degrees F and wind in mph. This example fits
@@ -175,9 +212,10 @@ ppb, temperature in degrees F and wind in mph. This example fits
 September supplies **29 validation rows**. Do not reuse the Week 13 model fitted
 on all 116 rows: it would already include these validation observations.
 
-For Core 1/5/12, identify the producing code, expected files and read-back
-checks in your starter before opening the reference. Its output is three
-evidence artifacts plus a manifest—not a PDF report.
+If you choose to explore exercises 1, 5 or 12, identify the producing code,
+expected files and read-back checks before opening the reference. This longer
+optional example produces three evidence artifacts plus a manifest—not a PDF
+report. The classroom session does not require you to build the full bundle.
 
 <details>
 <summary>Reference version · Generate and read back the evidence</summary>
@@ -346,7 +384,8 @@ needs a new run, not an old temporary path.
 
 ### Inspect the saved evidence, not only memory {#saved-files}
 
-**Slide cues:** “Exact And Display Values”, “Source Identifier Check” and “A Figure Contract”.
+**Slide cues:** “First Reconciliation”, “Exact And Display Values” and
+“Clean-Run Rehearsal”. The detailed checks below are optional reference code.
 
 These checks use the reference object names. Run the bundle reference first,
 or adapt the names to your completed starter. `read.csv` in that reference
@@ -391,12 +430,12 @@ condition. Reading the saved CSV can reveal a stale file, omitted column or
 lost row that a correct in-memory table would not show. Count checks need
 identity and order checks too. In a new folder, a complete run should need
 only the saved source, declared inputs and packages—not objects left in memory.
-This is Core 12's clean-run rehearsal.
+This supports the clean-run practice in exercise 12 if you choose to revisit it.
 
 ### Make the caption carry evidence {#caption}
 
 **Slide cues:** “One Figure, One Main Job”, “Observed Versus Predicted”,
-“The Identity Line”, “Caption Test” and “Stronger Caption”.
+“The Identity Line”, “A Figure Contract”, “Weak Caption” and “Stronger Caption”.
 
 The horizontal axis is **observed** ozone and the vertical axis is **predicted**
 ozone, in ppb. One point is one complete September observation; the dashed
@@ -462,16 +501,17 @@ required answer.
 
 </details>
 
-**Individual in-class exit, final five minutes:** which artifact is authoritative
-for exact metrics, row-level predictions, interpretation and limitations, and
-reproducible computation? Follow the announced classroom route.
+**Optional reflection, no submission:** which artifact would you inspect for
+exact metrics, row-level predictions, interpretation and limitations, or
+reproducible computation? No file is automatically correct: identify its role
+and the check needed to trust its contents.
 
 **Self-check (no submission):** a saved prediction file has all 29 correct IDs,
 but its rows are permuted relative to validation. Which check detects this,
 and what must stay together when repairing the order?
 
 <details>
-<summary>Compare the Meeting 1 self-check</summary>
+<summary>Compare the row-alignment self-check</summary>
 
 `identical` on the two ID vectors fails the declared order contract. Reorder
 whole ID-linked rows, or align by ID and verify the contract afterward; do not
@@ -480,14 +520,14 @@ this order difference.
 
 </details>
 
-## Meeting 2 · Reconcile values and claims {#meeting-two}
+## Reconcile values and claims {#meeting-two}
 
-**Slide cues:** “Clean-Run Rehearsal”, “Hidden-State Failure”, “Cross-Artifact Audit”,
-“Tolerance Zero”, “Small Display Tolerance” and “Three Deliberate Mismatches”.
+**Slide cues:** “Exact And Display Values”, “Three Deliberate Mismatches” and
+“Never Repair Evidence By Hand”.
 
 ### Passing an audit script is not agreement {#audit}
 
-For Core 6, compare the proposed reported values with the earlier saved
+For optional practice with exercise 6, compare the proposed reported values with the earlier saved
 results: training rows 116, validation rows 29, prediction rows 28, RMSE 15.80
 and MAE 14.89. Which look like stale or incorrect values, and which are acceptable
 rounding? Think first, then compare the complete audit. These deliberately
@@ -642,8 +682,7 @@ needs review. Never manually edit a CSV value to force agreement.
 
 ### Keep sensitivity in its declared role
 
-**Slide cues:** “Sensitivity Has A Declared Role”, “Average Error Is Not Every Error”
-and “Baseline Comparison”.
+**Slide cues:** “Average Error Is Not Every Error” and “Repair Rules”.
 
 **Predict · Think first:** sensitivity validation RMSE is about **16.68 ppb**,
 lower than the primary model's 17.94 ppb. Should the sensitivity model silently
@@ -667,9 +706,9 @@ The 42.72 ppb largest error is evidence to retain alongside the averages.
 
 ### Build the conclusion from a claim ledger {#ledger}
 
-**Slide cues:** “Claim Ledger”, “Four Different Claim Types” and “Repair Rules”.
+**Slide cues:** “AI-Polished Conclusion”, “Claim-Level AI Audit” and “Repair Rules”.
 
-For Core 8, make each statement traceable before polishing prose:
+As an optional way to revisit exercise 8, make each statement traceable before polishing prose:
 
 | Claim type | Classroom evidence and scope | Limitation |
 |---|---|---|
@@ -682,13 +721,13 @@ A numerical check cannot establish causation from this study design. A clear
 figure cannot erase missing outcomes, limited predictors or narrow validation
 scope. Keep the evidence and limitation attached to each claim.
 
-## Guided audit · Check every clause in generated prose {#ai-audit}
+## Check every clause in generated prose {#ai-audit}
 
-**Slide cues:** “AI-Polished Conclusion”, “Split At Logical Connectors”,
-“Claim-Level AI Audit” and “Repair Rules”.
+**Slide cues:** “AI-Polished Conclusion”, “Claim-Level AI Audit” and “Repair Rules”.
 
-Use selectively for Guided 11; this is not a second required lab. Read the
-supplied paragraph before the evidence reveal:
+In class, attempt the short claim repair shown on the slide. The longer
+paragraph and complete code below are optional reference material, also useful
+for selected practice with exercise 11. Read the paragraph before the reveal:
 
 > “The model proves that hot, calm weather causes high ozone. Its validation
 > RMSE is lower than the mean baseline, so every September day is predicted
@@ -827,15 +866,12 @@ Do not upload private group/student information or assessment keys to an externa
 
 </details>
 
-**Individual in-class exit, final five minutes:** “Why can individually plausible
-artifacts still form an indefensible submission?” Follow the announced classroom route.
-
 **Self-check (no submission):** a release check returns `TRUE` for all row counts,
 but the PDF's validation RMSE differs from the exact CSV by 2 ppb, beyond its
 0.01 ppb tolerance. Does the count check settle the release decision? What next?
 
 <details>
-<summary>Compare the Meeting 2 self-check</summary>
+<summary>Compare the numerical-agreement self-check</summary>
 
 No. A passed count check says nothing about that metric disagreement. Trace the
 reported value to the generating analysis and saved file. Repair a stale report
@@ -844,9 +880,27 @@ release blocked until the material discrepancy is explained and corrected.
 
 </details>
 
-## Practice and final project transfer {#practice}
+## Clean-run reminder {#clean-run}
 
-| Work | Practice supported here |
+**Slide cues:** “Clean-Run Rehearsal”, “Hidden-State Failure” and
+“End-Of-Course Standard”.
+
+Restart R without restoring the old workspace, then run the saved source from
+its first line so that it loads the inputs and creates every required object.
+Inspect and read back the new outputs. An old object such as `fit` must not
+hide a missing step in the script.
+
+This checks reproducibility, not mathematical correctness. Also check the
+calculation against its definition or a small case with an independently known
+answer. The instructor will demonstrate this in the consolidation session;
+you do not need to memorize the complete workflow.
+
+## Optional practice and final project transfer {#practice}
+
+Choose a resource that addresses a specific uncertainty. These labels locate
+exercises in the existing bank; they are not a new Week 15 homework checklist.
+
+| Exercise-bank reference | Optional practice supported here |
 |---|---|
 | **Core 1, 4** | Assign artifact roles and write an evidence-bearing caption |
 | **Core 5, 6** | Read generated files back and reconcile reported values |
@@ -854,8 +908,9 @@ release blocked until the material discrepancy is explained and corrected.
 | **Guided 2, 3, 7, 9, 10, 11** | Freeze the communication contract, audit the figure/tolerances/errors, interpret sensitivity and review generated prose; use selectively |
 | **Extension** | None in this set |
 
-Keep this checked practice for your own use and any checkpoint requested on
-Blackboard. The classroom outputs must not be submitted as Project 2 evidence.
+Keep selected practice for your own use. Existing Project 2 requirements and
+Blackboard instructions remain unchanged. The classroom outputs must not be
+submitted as Project 2 evidence.
 
 <details>
 <summary>Possible solutions · Compare after your attempt</summary>
@@ -895,3 +950,15 @@ the evidence and ask for review rather than polishing around the discrepancy.
 [Exercises](https://lnajman.github.io/math346/weeks/week-15-exercises.html).
 
 [Published companion chapters](https://lnajman.github.io/math346/companion/index.html).
+
+## Final classroom exit {#classroom-exit}
+
+**70–75 minutes · Individual · Ungraded · The only classroom exit in this session**
+
+Why can individually plausible artifacts still form an indefensible submission?
+
+Give one concrete example of a disagreement between files, explain why it
+matters, and describe how you would investigate and repair it.
+
+Submit your individual response in Blackboard. A partial explanation with a
+specific uncertainty is welcome. No code or file upload is required.

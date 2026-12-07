@@ -20,6 +20,13 @@ the motivation and the kind of feedback being requested.
 
 ## Status at a Glance
 
+The Week 15 companion is aligned with the single 75-minute session
+for 7/8 December: topic headings replace two-meeting labels, with
+one final Blackboard exit. Longer code and extra self-checks remain
+optional reference, with no script memorization or all-exercises
+requirement. Calculations and exam scope are unchanged. Commit,
+push and publication are authorized on 7 December.
+
 The Week 15 slides are streamlined to one 75-minute consolidation
 session for 7/8 December, with 28 slides including the title and
 one individual Blackboard exit at 70-75 minutes. The halfway exit
