@@ -15,10 +15,23 @@ What makes a computational result worth believing and worth reading?
 
 ## This Week Is Not A New Method
 
-- No new statistical model
+- Consolidation to help you prepare for the final
+- No new concepts
 - No new project dataset
 - No Quarto requirement
-- One final evidence-and-communication workflow
+
+We will practise applying skills you have already learned.
+
+## Week 15 Preparation
+
+You do **not** need to:
+
+- memorize the Week 15 scripts;
+- reproduce the complete workflows;
+- complete every exercise.
+
+These resources provide examples and practice.
+Focus on understanding and applying familiar skills.
 
 ## The Submission Is A System
 
